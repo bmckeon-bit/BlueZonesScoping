@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOC × Blue Zones — Ten Targets for Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30;0,9..144,300..700,80;1,9..144,300..700,80&family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0F1A26;
+  --navy-deep: #08111A;
+  --cream: #F7F4ED;
+  --cream-warm: #F0EBD8;
+  --cream-deeper: #E8E2CF;
+  --sage: #87A878;
+  --sage-light: #B8CDA8;
+  --sage-deep: #5C7E51;
+  --terracotta: #C97B5F;
+  --terracotta-deep: #A85F45;
+  --charcoal: #2D2D2D;
+  --gray: #6B6B6B;
+  --gray-light: #C8C5BC;
+  --rule: #D9D6CF;
+
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'DM Sans', -apple-system, sans-serif;
+
+  --maxw: 1280px;
+  --gutter: clamp(20px, 4vw, 64px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font-family: var(--sans); background: var(--cream); color: var(--charcoal); line-height: 1.5; font-size: 16px; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--sage); color: var(--navy); }
+
+/* ---------- Top Nav ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px var(--gutter);
+  font-family: var(--sans);
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
+  background: linear-gradient(to bottom, rgba(247, 244, 237, 0.92) 70%, rgba(247, 244, 237, 0));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: padding 0.3s ease;
+}
+.nav.scrolled { padding-top: 12px; padding-bottom: 12px; border-bottom: 0.5px solid var(--rule); }
+.nav-mark { display: flex; align-items: center; gap: 10px; color: var(--navy); }
+.nav-mark::before {
+  content: ""; width: 14px; height: 14px;
+  border-left: 2px solid var(--sage);
+  border-top: 2px solid var(--sage);
+}
+.nav-links { display: flex; gap: 24px; }
+.nav-links a { color: var(--gray); transition: color 0.2s ease; }
+.nav-links a:hover { color: var(--terracotta); }
+@media (max-width: 900px) { .nav-links { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100vh;
+  background: var(--navy-deep);
+  color: var(--cream);
+  position: relative;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px var(--gutter) 80px;
+  overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.06;
+  background-image:
+    radial-gradient(circle at 15% 30%, var(--sage) 0%, transparent 35%),
+    radial-gradient(circle at 85% 70%, var(--terracotta) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, var(--sage-light) 0%, transparent 30%);
+  pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; top: 70px; left: var(--gutter);
+  width: 28px; height: 28px;
+  border-left: 3px solid var(--sage);
+  border-top: 3px solid var(--sage);
+}
+.hero-inner { max-width: var(--maxw); margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+.hero-eyebrow {
+  font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 500;
+  color: var(--sage-light); margin-bottom: 32px;
+  opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-title {
+  font-family: var(--serif); font-weight: 300; font-style: normal;
+  font-size: clamp(48px, 7vw, 104px);
+  line-height: 0.96; letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144, "SOFT" 80;
+  color: var(--cream); margin-bottom: 36px; max-width: 16ch;
+}
+.hero-title .em {
+  font-style: italic; color: var(--sage-light); font-weight: 400;
+  font-variation-settings: "opsz" 144, "SOFT" 80;
+}
+.hero-title-line { display: block; opacity: 0; transform: translateY(24px); animation: fadeUp 1.2s forwards; }
+.hero-title-line:nth-child(1) { animation-delay: 0.4s; }
+.hero-title-line:nth-child(2) { animation-delay: 0.55s; }
+.hero-title-line:nth-child(3) { animation-delay: 0.7s; }
+.hero-sub {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; color: var(--sage-light);
+  max-width: 56ch; margin-top: 20px;
+  opacity: 0; animation: fadeUp 0.8s 0.95s forwards;
+}
+.hero-meta {
+  margin-top: clamp(60px, 10vw, 120px);
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage-light);
+  opacity: 0; animation: fadeUp 0.8s 1.1s forwards;
+  flex-wrap: wrap; gap: 20px;
+}
+.hero-meta div + div { text-align: right; }
+.hero-meta strong { font-weight: 500; color: var(--cream); }
+
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- Section Frame ---------- */
+.section { padding: clamp(80px, 10vw, 140px) var(--gutter); position: relative; }
+.section-inner { max-width: var(--maxw); margin: 0 auto; }
+
+.section-header { margin-bottom: clamp(48px, 6vw, 80px); }
+.eyebrow {
+  font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 500;
+  color: var(--terracotta); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 12px;
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--terracotta); }
+.section-title {
+  font-family: var(--serif); font-weight: 300; font-style: normal;
+  font-size: clamp(40px, 5.5vw, 80px); line-height: 1.0; letter-spacing: -0.02em;
+  color: var(--navy); font-variation-settings: "opsz" 144, "SOFT" 80;
+  max-width: 20ch;
+}
+.section-title .em { font-style: italic; color: var(--terracotta); font-variation-settings: "opsz" 144, "SOFT" 80; }
+.section-lede {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--charcoal);
+  max-width: 64ch; margin-top: 28px;
+}
+
+/* ---------- Filter ---------- */
+.criteria {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 40px);
+}
+@media (max-width: 900px) { .criteria { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .criteria { grid-template-columns: 1fr; } }
+.crit { padding-top: 28px; border-top: 1px solid var(--rule); }
+.crit-num {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 32px; color: var(--terracotta); line-height: 1;
+  font-variation-settings: "opsz" 48, "SOFT" 80; margin-bottom: 12px;
+}
+.crit-label {
+  font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--navy);
+  line-height: 1.15; margin-bottom: 12px;
+  font-variation-settings: "opsz" 24, "SOFT" 30;
+}
+.crit-desc { font-size: 14px; line-height: 1.6; color: var(--charcoal); max-width: 32ch; }
+.crit-desc em { color: var(--terracotta); font-style: italic; font-weight: 500; }
+
+/* ---------- Stage Map ---------- */
+.stagemap {
+  display: grid; grid-template-columns: 1fr 2fr 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin-top: clamp(24px, 3vw, 40px);
+}
+@media (max-width: 900px) { .stagemap { grid-template-columns: 1fr; } }
+.stage-col {
+  padding: clamp(28px, 3vw, 40px) clamp(20px, 2.5vw, 32px);
+  border-right: 1px solid var(--rule);
+  background: var(--cream);
+}
+.stage-col:last-child { border-right: none; }
+@media (max-width: 900px) {
+  .stage-col { border-right: none; border-bottom: 1px solid var(--rule); }
+  .stage-col:last-child { border-bottom: none; }
+}
+.stage-col.primary { background: var(--navy); color: var(--cream); position: relative; }
+.stage-col.primary::before {
+  content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--sage);
+}
+.stage-tag {
+  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
+  color: var(--terracotta); margin-bottom: 10px;
+}
+.stage-col.primary .stage-tag { color: var(--sage-light); }
+.stage-window {
+  font-size: 11px; color: var(--gray); margin-bottom: 24px; font-style: italic;
+}
+.stage-col.primary .stage-window { color: var(--sage-light); opacity: 0.85; }
+.stage-projects { display: flex; flex-direction: column; gap: 10px; }
+.stage-project {
+  font-family: var(--serif); font-weight: 500; font-size: 17px; color: var(--navy);
+  line-height: 1.3;
+  font-variation-settings: "opsz" 24, "SOFT" 30;
+}
+.stage-col.primary .stage-project { color: var(--cream); }
+.stage-project-note {
+  font-family: var(--sans); font-style: italic; font-size: 12px; font-weight: 400;
+  color: var(--gray); margin-top: 2px;
+}
+.stage-col.primary .stage-project-note { color: var(--sage-light); opacity: 0.75; }
+.thesis-note {
+  margin-top: clamp(32px, 4vw, 48px);
+  padding: clamp(28px, 3vw, 40px);
+  background: var(--cream-warm);
+  border-left: 3px solid var(--sage);
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: clamp(15px, 1.3vw, 18px); line-height: 1.55; color: var(--charcoal);
+}
+
+/* ---------- Project Sections ---------- */
+.project { padding: 0; }
+
+.project-image {
+  width: 100%; aspect-ratio: 16 / 9;
+  background: var(--cream-warm); overflow: hidden; position: relative;
+}
+.project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(0.2, 0, 0.2, 1); transform: scale(1.06); }
+.project-image.in img { transform: scale(1.0); }
+
+.project-image::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 55%;
+  background: linear-gradient(to top,
+    rgba(15, 26, 38, 0.85) 0%,
+    rgba(15, 26, 38, 0.55) 35%,
+    rgba(15, 26, 38, 0.2) 70%,
+    rgba(15, 26, 38, 0) 100%);
+  pointer-events: none; z-index: 1;
+}
+
+/* Typeset (no-image) project hero */
+.project-image.typeset {
+  background: var(--navy);
+  display: flex; flex-direction: column; justify-content: flex-start;
+  padding: clamp(60px, 7vw, 100px) var(--gutter) 0;
+  position: relative;
+}
+.project-image.typeset::after { display: none; }
+.project-image.typeset::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(90deg,
+    transparent, transparent 80px,
+    rgba(135, 168, 120, 0.06) 80px,
+    rgba(135, 168, 120, 0.06) 81px);
+  pointer-events: none;
+}
+.typeset-content {
+  max-width: var(--maxw); width: 100%; margin: 0 auto;
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: flex-end;
+}
+.big-stat {
+  font-family: var(--serif); font-style: italic; font-weight: 200;
+  font-size: clamp(72px, 13vw, 200px);
+  line-height: 0.85; letter-spacing: -0.04em;
+  color: var(--cream);
+  font-variation-settings: "opsz" 144, "SOFT" 80;
+  text-align: right;
+}
+.big-stat-sub {
+  font-family: var(--sans);
+  font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--sage-light); margin-top: 18px;
+  font-weight: 500; text-align: right;
+}
+
+.project-overlay-title {
+  position: absolute; left: var(--gutter); bottom: clamp(40px, 6vw, 80px); right: var(--gutter);
+  color: var(--cream); pointer-events: none; z-index: 2;
+}
+.project-overlay-title .pnum {
+  font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 14px;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage-light);
+  margin-bottom: 12px;
+  text-shadow: 0 2px 16px rgba(0,0,0,0.6);
+}
+.project-overlay-title h3 {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(44px, 5.5vw, 80px); line-height: 0.98; letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144, "SOFT" 80;
+  color: var(--cream);
+  text-shadow: 0 2px 30px rgba(0,0,0,0.55);
+  max-width: 18ch;
+}
+.project-overlay-title .ploc {
+  margin-top: 14px;
+  font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream);
+  font-weight: 500;
+  text-shadow: 0 2px 16px rgba(0,0,0,0.6);
+}
+.project-image.typeset .project-overlay-title .pnum,
+.project-image.typeset .project-overlay-title h3,
+.project-image.typeset .project-overlay-title .ploc { text-shadow: none; }
+
+.project-body {
+  padding: clamp(60px, 7vw, 100px) var(--gutter);
+  background: var(--cream);
+}
+.project-body-inner { max-width: var(--maxw); margin: 0 auto; }
+
+.project-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 5vw, 80px); }
+@media (max-width: 900px) { .project-grid { grid-template-columns: 1fr; } }
+
+.project-narrative {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: var(--charcoal);
+  font-variation-settings: "opsz" 24, "SOFT" 30;
+}
+.project-narrative .lead-cap { font-family: var(--serif); font-style: italic; color: var(--terracotta); font-weight: 400; }
+
+.project-meta {
+  font-family: var(--sans); font-size: 13px; line-height: 1.6;
+  color: var(--gray); margin-bottom: 28px;
+  display: flex; flex-wrap: wrap; gap: 8px 16px;
+}
+.project-meta span { display: inline-flex; align-items: center; }
+.project-meta span::after { content: "·"; margin-left: 16px; color: var(--gray-light); }
+.project-meta span:last-child::after { display: none; }
+
+/* Stage badge */
+.stage-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 11px;
+  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
+  background: var(--sage); color: var(--navy);
+  margin-bottom: 16px;
+}
+.stage-badge.outlier { background: var(--terracotta); color: var(--cream); }
+.stage-badge.relationship { background: var(--navy); color: var(--cream); }
+.stage-badge.trophy { background: var(--cream-deeper); color: var(--charcoal); border: 1px solid var(--gray-light); }
+
+/* Stats grid */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--rule);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin: clamp(32px, 4vw, 48px) 0;
+}
+@media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.stat {
+  background: var(--cream); padding: 24px 20px;
+  display: flex; flex-direction: column; justify-content: space-between; min-height: 110px;
+}
+.stat-val {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(20px, 2.4vw, 32px); line-height: 1; letter-spacing: -0.01em;
+  color: var(--navy);
+  font-variation-settings: "opsz" 48, "SOFT" 30;
+}
+.stat-label {
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray);
+  font-weight: 500; margin-top: 14px;
+}
+
+/* Partnership blocks */
+.blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 28px; }
+@media (max-width: 700px) { .blocks { grid-template-columns: 1fr; } }
+.block { padding-left: 18px; border-left: 2px solid var(--sage); }
+.block.foc { border-left-color: var(--terracotta); }
+.block.question { border-left-color: var(--charcoal); }
+.block-tag {
+  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
+  color: var(--sage-deep); margin-bottom: 10px;
+}
+.block.foc .block-tag { color: var(--terracotta-deep); }
+.block.question .block-tag { color: var(--charcoal); }
+.block-text { font-size: 15px; line-height: 1.55; color: var(--charcoal); }
+
+/* alternating layout */
+.project.alt .project-grid { grid-template-columns: 7fr 5fr; }
+.project.alt .project-grid > :first-child { order: 2; }
+@media (max-width: 900px) {
+  .project.alt .project-grid > :first-child { order: unset; }
+  .project.alt .project-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Economics ---------- */
+.econ { background: var(--navy); color: var(--cream); padding: clamp(80px, 9vw, 140px) var(--gutter); }
+.econ .eyebrow { color: var(--sage-light); }
+.econ .eyebrow::before { background: var(--sage-light); }
+.econ .section-title { color: var(--cream); }
+.econ .section-title .em { color: var(--sage-light); }
+.econ .section-lede { color: var(--cream); opacity: 0.85; }
+
+.callouts {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: rgba(255,255,255,0.15);
+  margin: clamp(48px, 6vw, 80px) 0 clamp(48px, 6vw, 64px);
+  border-top: 1px solid rgba(255,255,255,0.15);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+@media (max-width: 700px) { .callouts { grid-template-columns: repeat(2, 1fr); } }
+.callout {
+  background: var(--navy); padding: 36px 28px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.callout-val {
+  font-family: var(--serif); font-weight: 400; line-height: 0.95;
+  font-size: clamp(36px, 4.2vw, 60px); letter-spacing: -0.02em;
+  color: var(--cream);
+  font-variation-settings: "opsz" 96, "SOFT" 30;
+}
+.callout-scenario {
+  font-family: var(--serif); font-style: italic; font-size: 12px; color: var(--sage-light);
+}
+.callout-label {
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-light);
+  line-height: 1.4;
+}
+
+.punchline {
+  background: var(--navy-deep);
+  padding: clamp(40px, 5vw, 56px);
+  border-left: 3px solid var(--sage);
+}
+.punchline-tag {
+  font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600;
+  color: var(--sage-light); margin-bottom: 20px;
+}
+.punchline p {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(18px, 1.7vw, 24px); line-height: 1.5; color: var(--cream);
+  font-variation-settings: "opsz" 36, "SOFT" 30;
+}
+.punchline em { font-style: italic; color: var(--sage-light); font-variation-settings: "opsz" 36, "SOFT" 80; }
+
+/* ---------- Discussion ---------- */
+.discussion { background: var(--navy-deep); color: var(--cream); }
+.discussion .eyebrow { color: var(--sage-light); }
+.discussion .eyebrow::before { background: var(--sage-light); }
+.discussion .section-title { color: var(--cream); }
+.discussion .section-title .em { color: var(--sage-light); }
+.discussion .section-lede { color: var(--cream); opacity: 0.8; }
+
+.questions { margin-top: clamp(48px, 6vw, 80px); }
+.q {
+  display: grid; grid-template-columns: 80px 1fr;
+  gap: 32px;
+  padding: 32px 0;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  align-items: baseline;
+}
+.q:last-child { border-bottom: 1px solid rgba(255,255,255,0.12); }
+@media (max-width: 700px) { .q { grid-template-columns: 60px 1fr; gap: 16px; } }
+.q-num {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 32px; color: var(--terracotta);
+  font-variation-settings: "opsz" 48, "SOFT" 80;
+}
+.q-content { display: flex; flex-direction: column; gap: 8px; }
+.q-title {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.4vw, 30px);
+  color: var(--cream); line-height: 1.2;
+  font-variation-settings: "opsz" 36, "SOFT" 30;
+}
+.q-desc { font-size: 14px; line-height: 1.55; color: var(--sage-light); max-width: 70ch; }
+
+/* Footer */
+.foot {
+  padding: 40px var(--gutter);
+  background: var(--navy-deep); color: var(--sage-light);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+
+/* Reveal animations */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(0.2, 0, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0, 0.2, 1); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal-stag > * { opacity: 0; transform: translateY(20px); transition: opacity 0.8s cubic-bezier(0.2, 0, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0, 0.2, 1); }
+.reveal-stag.in > * { opacity: 1; transform: translateY(0); }
+.reveal-stag.in > *:nth-child(1) { transition-delay: 0.0s; }
+.reveal-stag.in > *:nth-child(2) { transition-delay: 0.06s; }
+.reveal-stag.in > *:nth-child(3) { transition-delay: 0.12s; }
+.reveal-stag.in > *:nth-child(4) { transition-delay: 0.18s; }
+.reveal-stag.in > *:nth-child(5) { transition-delay: 0.24s; }
+.reveal-stag.in > *:nth-child(6) { transition-delay: 0.30s; }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-mark">FOC × Blue Zones</div>
+  <div class="nav-links">
+    <a href="#filter">Filter</a>
+    <a href="#stagemap">Stage Map</a>
+    <a href="#projects">Projects</a>
+    <a href="#economics">Economics</a>
+    <a href="#discussion">Discussion</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Future of Cities &nbsp;×&nbsp; Blue Zones</div>
+    <h1 class="hero-title">
+      <span class="hero-title-line">Ten development</span>
+      <span class="hero-title-line">targets</span>
+      <span class="hero-title-line"><span class="em">for review.</span></span>
+    </h1>
+    <p class="hero-sub">A shortlist for working through with Tony — which projects fit FOC's Development Architect lens, and which don't. The early-stage established window is the working thesis. Everything else is up for debate.</p>
+    <div class="hero-meta">
+      <div><strong>Internal Discussion Doc</strong><br>Brendan McKeon × Tony Cho</div>
+      <div><strong>2026</strong><br>Future of Cities</div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="filter">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="eyebrow">01 — The Working Filter</div>
+      <h2 class="section-title">What we're <span class="em">hunting</span>.</h2>
+      <p class="section-lede">Almost every genuinely walkable for-sale community at scale in the United States comes out of the New Urbanist tradition or a health-district master plan. These are the developers building the form Blue Zones wants to certify — but who haven't been brought into the BZ ecosystem because BZ has been chasing health-system contracts, not developer partnerships. That's the gap FOC fills.</p>
+    </div>
+
+    <div class="criteria reveal-stag">
+      <div class="crit">
+        <div class="crit-num">01</div>
+        <div class="crit-label">Walkable by Design</div>
+        <p class="crit-desc">Power 9 / Life Radius compatible built form. Town-center spine, daily-needs density.</p>
+      </div>
+      <div class="crit">
+        <div class="crit-num">02</div>
+        <div class="crit-label">For-Sale Dominant</div>
+        <p class="crit-desc">Condos, townhomes, single-family at scale. Generational wealth-building product.</p>
+      </div>
+      <div class="crit">
+        <div class="crit-num">03</div>
+        <div class="crit-label">Early-Stage Established</div>
+        <p class="crit-desc">Past pre-development for momentum, ahead of late-stage for design-in window. <em>This is the working thesis.</em></p>
+      </div>
+      <div class="crit">
+        <div class="crit-num">04</div>
+        <div class="crit-label">Community-Scale Footprint</div>
+        <p class="crit-desc">500+ residential units. Multi-block fabric. Real social and commercial ecosystem.</p>
+      </div>
+      <div class="crit">
+        <div class="crit-num">05</div>
+        <div class="crit-label">Institutional Anchor</div>
+        <p class="crit-desc">Health system or academic partner. Pre-existing source of programming dollars.</p>
+      </div>
+      <div class="crit">
+        <div class="crit-num">06</div>
+        <div class="crit-label">Reachable Counterpart</div>
+        <p class="crit-desc">Named principal or warm intro. Dan, Tony, or FOC's existing network gets us a meeting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stagemap" style="padding-top: 0;">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="eyebrow">02 — Stage Classification</div>
+      <h2 class="section-title">Where in the <span class="em">cycle</span> we're hunting.</h2>
+      <p class="section-lede">The early-stage established window is where brand-licensing economics work — the recurring royalty stream needs multi-year build runway ahead, but the project needs to be past pre-development to have real momentum and validation. Seven of these ten cluster cleanly in that window. The other three are exceptions worth weighing.</p>
+    </div>
+
+    <div class="stagemap reveal">
+      <div class="stage-col">
+        <div class="stage-tag">Pre-Construction</div>
+        <div class="stage-window">Pre-vertical · 2026+</div>
+        <div class="stage-projects">
+          <div>
+            <div class="stage-project">House by Shigeru Ban</div>
+            <div class="stage-project-note">Relationship play (Yakol)</div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-col primary">
+        <div class="stage-tag">Early-Stage Established</div>
+        <div class="stage-window">Phase 1 delivered · 60–90% pipeline ahead</div>
+        <div class="stage-projects">
+          <div><div class="stage-project">Wellen Park</div></div>
+          <div><div class="stage-project">The Pearl Charlotte</div></div>
+          <div><div class="stage-project">Rowan Wellness Village</div></div>
+          <div><div class="stage-project">Sunbridge</div></div>
+          <div><div class="stage-project">Aggie Square</div></div>
+          <div><div class="stage-project">Babcock Ranch MidTown</div></div>
+          <div><div class="stage-project">Hub RTP</div></div>
+        </div>
+      </div>
+      <div class="stage-col">
+        <div class="stage-tag">Mid-Stage</div>
+        <div class="stage-window">Substantial delivery · meaningful pipeline</div>
+        <div class="stage-projects">
+          <div>
+            <div class="stage-project">Lake Nona</div>
+            <div class="stage-project-note">Tavistock bundle play</div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-col">
+        <div class="stage-tag">Late-Stage</div>
+        <div class="stage-window">Most phases delivered</div>
+        <div class="stage-projects">
+          <div>
+            <div class="stage-project">Ward Village</div>
+            <div class="stage-project-note">Trophy — defer or drop?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="thesis-note reveal">Brendan's read going in: pursue early-stage established as the priority slate. Hub RTP is the highest design lift but biggest ceiling. Rowan is the lowest-friction yes (already self-identifies as Blue Zones-inspired). Wellen and Pearl have the warmest entry points. Lake Nona stays only if we package it with Sunbridge through Tavistock. Ward likely defers. House by Shigeru Ban is its own logic — Tony's direct line. Open to being wrong on any of this.</p>
+  </div>
+</section>
+
+<div id="projects"></div>
+
+<!-- 01 WELLEN PARK -->
+<section class="project">
+  <div class="project-image reveal">
+    <img src="images/03_wellen_park.jpg" alt="Wellen Park rendering">
+    <div class="project-overlay-title">
+      <div class="pnum">01 · Early-Stage Established · Warm Intro</div>
+      <h3>Wellen Park</h3>
+      <div class="ploc">Venice, Florida (Sarasota County)</div>
+    </div>
+  </div>
+  <div class="project-body">
+    <div class="project-body-inner">
+      <div class="project-grid reveal">
+        <div>
+          <span class="stage-badge">Strong Fit</span>
+          <p class="project-meta"><span>Mattamy Homes</span><span>8,000 acres</span><span>22,500 homes</span></p>
+          <p class="project-narrative"><span class="lead-cap">Inside the SWFL Blue Zones certified ecosystem</span> — the NCH Healthcare-led legacy footprint. Brightmore is already a wellness-themed 55+ sub-brand (uncertified, but built for the BZ overlay). Downtown Wellen is the walkable mixed-use spine.</p>
+        </div>
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="stat-val">8,000</div><div class="stat-label">Acres</div></div>
+            <div class="stat"><div class="stat-val">22,500</div><div class="stat-label">Homes at Buildout</div></div>
+            <div class="stat"><div class="stat-val">649+</div><div class="stat-label">Brightmore 55+ Homes</div></div>
+            <div class="stat"><div class="stat-val">#7</div><div class="stat-label">Top-Selling US MPC</div></div>
+          </div>
+          <div class="blocks">
+            <div class="block">
+              <div class="block-tag">Why It Fits</div>
+              <p class="block-text">Lakewood Ranch + Babcock + Wellen form the SWFL Longevity Corridor geographically. Sarasota Memorial expanding into the same footprint.</p>
+            </div>
+            <div class="block foc">
+              <div class="block-tag">FOC Angle &amp; Opening Move</div>
+              <p class="block-text">Anchor BZ certification on Brightmore + Downtown Wellen specifically. Dan has offered the warm intro to Bob Meyn (President, Mattamy Tampa &amp; SW Florida). <strong>Lowest-friction near-term entry on the list.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 THE PEARL -->
+<section class="project">
+  <div class="project-image reveal">
+    <img src="images/04_the_pearl.jpg" alt="The Pearl Charlotte rendering">
+    <div class="project-overlay-title">
+      <div class="pnum">02 · Early-Stage Established · Open Slot</div>
+      <h3>The Pearl</h3>
+      <div class="ploc">Midtown, Charlotte, North Carolina</div>
+    </div>
+  </div>
+  <div class="project-body">
+    <div class="project-body-inner">
+      <div class="project-grid alt reveal">
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="stat-val">26</div><div class="stat-label">Acres</div></div>
+            <div class="stat"><div class="stat-val">$1.5B</div><div class="stat-label">Total Development</div></div>
+            <div class="stat"><div class="stat-val">1,500+</div><div class="stat-label">Residential Units</div></div>
+            <div class="stat"><div class="stat-val">Open</div><div class="stat-label">Residential Slot</div></div>
+          </div>
+          <div class="blocks">
+            <div class="block">
+              <div class="block-tag">Institutional Anchor</div>
+              <p class="block-text">Atrium Health (now Advocate Health, third-largest non-profit health system in the US). Wake Forest School of Medicine. Multi-year wellness programming buyer.</p>
+            </div>
+            <div class="block foc">
+              <div class="block-tag">FOC Angle &amp; Opening Move</div>
+              <p class="block-text">Rasu Shrestha (Chief Innovation Officer, Advocate Health). Open RFQ window is the highest-leverage moment we have on any project on this list. <strong>Move now.</strong></p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="stage-badge">Strong Fit</span>
+          <p class="project-meta"><span>Atrium Health × Wake Forest × Wexford</span><span>Phase 1 delivered June 2025</span></p>
+          <p class="project-narrative"><span class="lead-cap">Designed walkable from day one.</span> Three more research towers, residential, hotel, retail still ahead. Atrium is publicly searching for a residential developer partner. The slot is open as of October 2025 — window closes when they pick someone.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ROWAN -->
+<section class="project">
+  <div class="project-image reveal">
+    <img src="images/06_rowan.jpg" alt="Rowan Wellness Village master plan, Glassboro NJ">
+    <div class="project-overlay-title">
+      <div class="pnum">03 · Early-Stage Established · Self-Identifies BZ-Inspired</div>
+      <h3>Rowan Wellness Village</h3>
+      <div class="ploc">Glassboro, New Jersey</div>
+    </div>
+  </div>
+  <div class="project-body">
+    <div class="project-body-inner">
+      <div class="project-grid reveal">
+        <div>
+          <span class="stage-badge">Strong Fit · Lowest Friction</span>
+          <p class="project-meta"><span>Fairmount × Inspira × Rowan University</span><span>$690M</span><span>220 acres</span></p>
+          <p class="project-narrative"><span class="lead-cap">Already self-identifies as Blue Zones-inspired.</span> They're explicitly looking for the brand validation — which means they've effectively pre-qualified themselves. Easiest yes on the list. The full residential and institutional pipeline is ahead.</p>
+        </div>
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="stat-val">410</div><div class="stat-label">For-Sale Homes</div></div>
+            <div class="stat"><div class="stat-val">340</div><div class="stat-label">Retirement Units</div></div>
+            <div class="stat"><div class="stat-val">160-key</div><div class="stat-label">Hotel</div></div>
+            <div class="stat"><div class="stat-val">40K SF</div><div class="stat-label">Rowan Wellness Inst.</div></div>
+          </div>
+          <div class="blocks">
+            <div class="block">
+              <div class="block-tag">Institutional Anchor</div>
+              <p class="block-text">Inspira Health Network. Rowan University Wellness Institute (40K SF on site). Approved December 2024, Phase 1 underway.</p>
+            </div>
+            <div class="block foc">
+              <div class="block-tag">FOC Angle &amp; Opening Move</div>
+              <p class="block-text">Approach Fairmount Properties directly with formal BZ Living licensing proposal. They're building the brand — we license it. <strong>Convert their self-identified positioning into a paying engagement.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 SUNBRIDGE -->
+<section class="project">
+  <div class="project-image reveal">
+    <img src="images/07_sunbridge.jpg" alt="Sunbridge amenity center, Tavistock, Saint Cloud FL">
+    <div class="project-overlay-title">
+      <div class="pnum">04 · Early-Stage Established · Tavistock Bundle</div>
+      <h3>Sunbridge</h3>
+      <div class="ploc">Saint Cloud / Osceola County, Florida</div>
+    </div>
+  </div>
+  <div class="project-body">
+    <div class="project-body-inner">
+      <div class="project-grid alt reveal">
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="stat-val">24,000</div><div class="stat-label">Acres</div></div>
+            <div class="stat"><div class="stat-val">22,000</div><div class="stat-label">Homes Planned</div></div>
+            <div class="stat"><div class="stat-val">Phase 1</div><div class="stat-label">Town Center Active</div></div>
+            <div class="stat"><div class="stat-val">~95%</div><div class="stat-label">Pipeline Ahead</div></div>
+          </div>
+          <div class="blocks">
+            <div class="block">
+              <div class="block-tag">Institutional Anchor</div>
+              <p class="block-text">Same Tavistock parent as Lake Nona. AdventHealth presence in surrounding region. Walkable Town Center spine just starting — maximum design-in leverage.</p>
+            </div>
+            <div class="block foc">
+              <div class="block-tag">FOC Angle &amp; Opening Move</div>
+              <p class="block-text">Bundle the Tavistock conversation across both Sunbridge and Lake Nona. <strong>One door, two assets.</strong> Position Sunbridge as the next-generation Lake Nona — designed-in BZ Living from the start.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="stage-badge">Strong Fit · Bundle Play</span>
+          <p class="project-meta"><span>Tavistock Development</span><span>24,000 acres</span><span>Sister project to Lake Nona</span></p>
+          <p class="project-narrative"><span class="lead-cap">Earliest-stage Tavistock asset.</span> Town Center spine is just beginning vertical. The full 22,000-home pipeline is ahead. Landing here lets us bundle the Tavistock conversation across two assets and ride the AdventHealth–BZ corporate logic into both.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 AGGIE SQUARE -->
+<section class="project">
+  <div class="project-image reveal">
+    <img src="images/08_aggie_square.jpg" alt="Aggie Square master plan rendering, UC Davis Sacramento">
+    <div class="project-overlay-title">
+      <div class="pnum">05 · Early-Stage Established · Academic Anchor</div>
+      <h3>Aggie Square</h3>
+      <div class="ploc">Sacramento, California</div>
+    </div>
+  </div>
+  <div class="project-body">
+    <div class="project-body-inner">
+      <div class="project-grid reveal">
+        <div>
+          <span class="stage-badge">Strong Fit · Research Credibility</span>
+          <p class="project-meta"><span>UC Davis × Wexford × GMH</span><span>$1.1B</span><span>1.2M SF planned</span></p>
+          <p class="project-narrative"><span class="lead-cap">UC Davis Center for Healthy Aging on site.</span> The rare academic anchor with institutional research credibility specifically on longevity — adjacency to the actual research apparatus that gives BZ its scientific footing. Wexford is the same developer family as The Pearl, so we get pattern-recognition.</p>
+        </div>
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="stat-val">$1.1B</div><div class="stat-label">Total Development</div></div>
+            <div class="stat"><div class="stat-val">190</div><div class="stat-label">ANOVA Phase 1 Units</div></div>
+            <div class="stat"><div class="stat-val">382</div><div class="stat-label">Phase 2 Units</div></div>
+            <div class="stat"><div class="stat-val">1.2M</div><div class="stat-label">SF Master Plan</div></div>
+          </div>
+          <div class="blocks">
+            <div class="block">
+              <div class="block-tag">Institutional Anchor</div>
+              <p class="block-text">UC Davis Health. UC Davis Center for Healthy Aging. UC Davis Comprehensive Cancer Center. Phase 1 (ANOVA) delivered May 2025.</p>
+            </div>
+            <div class="block foc">
+              <div class="block-tag">FOC Angle &amp; Opening Move</div>
+              <p class="block-text">Approach Wexford via The Pearl introduction (cross-portfolio leverage). Position BZ Living as research-validated counterpart to UC Davis Healthy Aging. <strong>Most credible scientific narrative on the list.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 BABCOCK -->
+<section class="project">
+  <div class="project-image reveal">
+    <img src="images/09_babcock.jpg" alt="Babcock Ranch aerial with lighthouse, Punta Gorda FL">
+    <div class="project-overlay-title">
+      <div class="pnum">06 · Early-Stage Established · Solar Town Brand</div>
+      <h3>Babcock Ranch MidTown</h3>
+      <div class="ploc">Punta Gorda / Charlotte County, Florida</div>
+    </div>
+  </div>
+  <div class="project-body">
+    <div class="project-body-inner">
+      <div class="project-grid alt reveal">
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="stat-val">14,500</div><div class="stat-label">Homes Ahead</div></div>
+            <div class="stat"><div class="stat-val">75%</div><div class="stat-label">Pipeline Remaining</div></div>
+            <div class="stat"><div class="stat-val">First</div><div class="stat-label">US Solar Town</div></div>
+            <div class="stat"><div class="stat-val">MidTown</div><div class="stat-label">Core Un-Built</div></div>
+          </div>
+          <div class="blocks">
+            <div class="block">
+              <div class="block-tag">Why It Fits</div>
+              <p class="block-text">Already known as America's first solar town. Power 9 / sustainability alignment is built into the brand DNA. The MidTown core — walkable mixed-use spine — is un-built.</p>
+            </div>
+            <div class="block foc">
+              <div class="block-tag">FOC Angle &amp; Opening Move</div>
+              <p class="block-text">Approach Kitson and Partners (Syd Kitson). Position BZ Living as the lifestyle layer on top of the existing sustainability brand. <strong>Strongest brand-alignment story.</strong></p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="stage-badge">Good Fit · Brand Alignment</span>
+          <p class="project-meta"><span>Kitson and Partners</span><span>America's First Solar Town</span><span>19,500-home buildout</span></p>
+          <p class="project-narrative"><span class="lead-cap">14,500 homes still to build.</span> 75% of the buildout is ahead. Babcock has spent a decade owning the sustainability narrative — BZ Living adds the longevity-and-wellness layer that nobody is currently delivering on top of the solar/resilience brand.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 HUB RTP -->
+<section class="project">
+  <div class="project-image reveal">
+    <img src="images/10_hub_rtp.jpg" alt="Hub RTP plaza rendering, Research Triangle Park NC">
+    <div class="project-overlay-title">
+      <div class="pnum">07 · Early-Stage Established · Highest Design Ceiling</div>
+      <h3>Hub RTP</h3>
+      <div class="ploc">Research Triangle Park, North Carolina</div>
+    </div>
+  </div>
+  <div class="project-body">
+    <div class="project-body-inner">
+      <div class="project-grid reveal">
+        <div>
+          <span class="stage-badge">High Ceiling · Highest Design Lift</span>
+          <p class="project-meta"><span>Research Triangle Foundation</span><span>100 acres</span><span>1.5M SF Phase 1</span></p>
+          <p class="project-narrative"><span class="lead-cap">Suburban office park converting to walkable mixed-use district.</span> Blank canvas with institutional backing from RTI, Duke, and NC State. Highest ceiling on what BZ programming can layer in because they're starting from scratch on the form. Also the biggest design lift required — slow but high-leverage.</p>
+        </div>
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="stat-val">100</div><div class="stat-label">Acres</div></div>
+            <div class="stat"><div class="stat-val">1.5M</div><div class="stat-label">SF Phase 1</div></div>
+            <div class="stat"><div class="stat-val">Duke</div><div class="stat-label">+ NC State + RTI</div></div>
+            <div class="stat"><div class="stat-val">100%</div><div class="stat-label">Pipeline Ahead</div></div>
+          </div>
+          <div class="blocks">
+            <div class="block">
+              <div class="block-tag">Institutional Anchor</div>
+              <p class="block-text">Research Triangle Foundation. Duke Health. UNC Health. Eli Lilly RTP campus adjacent. Phase 1 in development now — full residential pipeline is the BZ design-in window.</p>
+            </div>
+            <div class="block foc">
+              <div class="block-tag">FOC Angle &amp; Opening Move</div>
+              <p class="block-text">Approach Research Triangle Foundation directly. Position BZ Living as the differentiator that makes the suburban-to-walkable conversion succeed. <strong>Long timeline, but biggest design-in leverage on the list.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 LAKE NONA -->
+<section class="project">
+  <div class="project-image reveal">
+    <img src="images/02_lake_nona.jpg" alt="Lake Nona Town Center, Orlando">
+    <div class="project-overlay-title">
+      <div class="pnum">08 · Mid-Stage · Tavistock Bundle</div>
+      <h3>Lake Nona</h3>
+      <div class="ploc">Orlando, Florida</div>
+    </div>
+  </div>
+  <div class="project-body">
+    <div class="project-body-inner">
+      <div class="project-grid alt reveal">
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="stat-val">17</div><div class="stat-label">Square Miles</div></div>
+            <div class="stat"><div class="stat-val">25K+</div><div class="stat-label">Residences Planned</div></div>
+            <div class="stat"><div class="stat-val">Medical City</div><div class="stat-label">On Site</div></div>
+            <div class="stat"><div class="stat-val">15K+</div><div class="stat-label">Already Living There</div></div>
+          </div>
+          <div class="blocks">
+            <div class="block">
+              <div class="block-tag">Institutional Anchor</div>
+              <p class="block-text">UCF College of Medicine, Nemours Children's, Orlando VA, UF College of Pharmacy, Sanford-Burnham. AdventHealth adjacent — same parent as Blue Zones.</p>
+            </div>
+            <div class="block question">
+              <div class="block-tag">Open Question</div>
+              <p class="block-text">15K+ already living there means much of the design-in window has closed. Worth the bundle play with Sunbridge, or do we focus on Sunbridge alone? <strong>Tony's call.</strong></p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="stage-badge outlier">Outlier · Mid-Stage</span>
+          <p class="project-meta"><span>Tavistock Development</span><span>17 square miles</span><span>Mid-build</span></p>
+          <p class="project-narrative"><span class="lead-cap">Already explicitly positioned as a health-and-performance city.</span> Tavistock owns the wellness narrative and runs the Lake Nona Impact Forum. BZ Living is the formalization of what they're already doing — but mid-stage delivery means design-in window is narrower than the early-stage projects above.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 SHIGERU BAN -->
+<section class="project">
+  <div class="project-image reveal">
+    <img src="images/05_shigeru_ban.jpg" alt="House by Shigeru Ban biophilic residential rendering, Miami">
+    <div class="project-overlay-title">
+      <div class="pnum">09 · Pre-Construction · Tony's Direct Connection</div>
+      <h3>House by Shigeru Ban</h3>
+      <div class="ploc">237 NE 54th Street · Upper Buena Vista · Miami</div>
+    </div>
+  </div>
+  <div class="project-body">
+    <div class="project-body-inner">
+      <div class="project-grid reveal">
+        <div>
+          <span class="stage-badge relationship">Outlier · Relationship Play</span>
+          <p class="project-meta"><span>Yakol Capital Partners</span><span>320 units</span><span>$300M project</span></p>
+          <p class="project-narrative"><span class="lead-cap">Pre-construction outlier on stage filter</span> — but Tony's direct line to William Jacome and Orlando Medellin at Yakol Capital makes it high-probability regardless of stage. Pritzker laureate biophilic design. Direct philosophical alignment with Power 9. International showcase project for the BZ Living typology.</p>
+        </div>
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="stat-val">320</div><div class="stat-label">Units</div></div>
+            <div class="stat"><div class="stat-val">12</div><div class="stat-label">Stories</div></div>
+            <div class="stat"><div class="stat-val">550K</div><div class="stat-label">Total SF</div></div>
+            <div class="stat"><div class="stat-val">Pritzker</div><div class="stat-label">Laureate Architect</div></div>
+          </div>
+          <div class="blocks">
+            <div class="block">
+              <div class="block-tag">Why It's Different</div>
+              <p class="block-text">Smaller scale than the others, but architectural prestige + Yakol's Latin American capital network makes it the right international showcase project. Opportunity Zone, T5-O zoning, EB-5 pre-approved.</p>
+            </div>
+            <div class="block question">
+              <div class="block-tag">Open Question</div>
+              <p class="block-text">Stage-filter outlier (pre-construction). Keep on the slate because of relationship leverage and showcase value, or treat as separate Yakol-track? <strong>Tony's call.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 WARD VILLAGE -->
+<section class="project">
+  <div class="project-image reveal">
+    <img src="images/01_ward_village.jpg" alt="Ward Village master plan, Honolulu">
+    <div class="project-overlay-title">
+      <div class="pnum">10 · Late-Stage · Trophy For Later</div>
+      <h3>Ward Village</h3>
+      <div class="ploc">Kaka'ako, Honolulu, Hawai'i</div>
+    </div>
+  </div>
+  <div class="project-body">
+    <div class="project-body-inner">
+      <div class="project-grid alt reveal">
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="stat-val">60</div><div class="stat-label">Acres</div></div>
+            <div class="stat"><div class="stat-val">4,500</div><div class="stat-label">Condos at Buildout</div></div>
+            <div class="stat"><div class="stat-val">5</div><div class="stat-label">Towers Remaining</div></div>
+            <div class="stat"><div class="stat-val">LEED-ND</div><div class="stat-label">Platinum Certified</div></div>
+          </div>
+          <div class="blocks">
+            <div class="block">
+              <div class="block-tag">Brand Fit</div>
+              <p class="block-text">Largest LEED-ND Platinum-certified development in the US. Hawaii is statewide-certified BZ market via HMSA — single highest-density urban BZ play in the country. Brand-wise it's the trophy.</p>
+            </div>
+            <div class="block question">
+              <div class="block-tag">Open Question</div>
+              <p class="block-text">9 of 14 towers built or under construction. Late-stage — design-in window largely closed. Master plan locked. <strong>Defer to a Phase 6 conversation, or drop entirely?</strong></p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="stage-badge trophy">Outlier · Trophy / Defer</span>
+          <p class="project-meta"><span>Howard Hughes Holdings</span><span>60 acres</span><span>Late-stage</span></p>
+          <p class="project-narrative"><span class="lead-cap">Brand-wise it's the trophy</span> — but the early-stage filter says wait. Most towers are built or under construction and the master plan is locked. The honest read: lock 2 or 3 of the others first, build momentum, then walk into Howard Hughes with proof points. Keeping it on the list to discuss whether it stays or drops.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="econ" id="economics">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="eyebrow">11 — Partnership Economics</div>
+      <h2 class="section-title">What this <span class="em">slate</span> is worth.</h2>
+      <p class="section-lede">Modeled across BZ's three-tier product ladder. The honest range depends on how many of these ten we land in 12–18 months — capacity-constrained, not opportunity-constrained.</p>
+    </div>
+
+    <div class="callouts reveal">
+      <div class="callout">
+        <div class="callout-val">$5–22B</div>
+        <div class="callout-scenario">Range across 3–7 deals</div>
+        <div class="callout-label">Total Residential<br>Sell-Through</div>
+      </div>
+      <div class="callout">
+        <div class="callout-val">$200–650M</div>
+        <div class="callout-scenario">Range across 3–7 deals</div>
+        <div class="callout-label">BZ Revenue Over<br>Full Build Cycle</div>
+      </div>
+      <div class="callout">
+        <div class="callout-val">$30–100M</div>
+        <div class="callout-scenario">Steady-state</div>
+        <div class="callout-label">Annual<br>Licensing Revenue</div>
+      </div>
+      <div class="callout">
+        <div class="callout-val">8–15×</div>
+        <div class="callout-scenario">Multiple shift</div>
+        <div class="callout-label">Services → Brand<br>Licensing Platform</div>
+      </div>
+    </div>
+
+    <div class="punchline reveal">
+      <div class="punchline-tag">The Strategic Transformation</div>
+      <p>If 5 of these 10 land over the next 12–18 months, BZ moves from a community-engagement consulting firm to a residential <em>brand-licensing platform</em>. Same arc Auberge ran. Same arc The Well is running now. The slate doesn't just grow BZ's revenue — it reclassifies the business into a category that trades at 8–15× revenue rather than 2–4×. <strong>Triples-to-quadruples enterprise valuation simultaneously.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="section discussion" id="discussion">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="eyebrow">12 — Discussion</div>
+      <h2 class="section-title">What we need <span class="em">from Tony</span>.</h2>
+      <p class="section-lede">Six decisions to align on before we go to Dan with a shortlist and start triggering warm intros.</p>
+    </div>
+
+    <div class="questions reveal-stag">
+      <div class="q">
+        <div class="q-num">01</div>
+        <div class="q-content">
+          <div class="q-title">Is the early-stage established filter the right hunting ground?</div>
+          <div class="q-desc">Working thesis: pursue projects past pre-development but ahead of late-stage delivery. Agree, push back, or refine the boundary?</div>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-num">02</div>
+        <div class="q-content">
+          <div class="q-title">Ward Village — defer or drop?</div>
+          <div class="q-desc">Late-stage outlier. Brand fit is unmatched but design-in window is largely closed. Keep on the back burner for a Phase 6 conversation, or remove from the slate entirely?</div>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-num">03</div>
+        <div class="q-content">
+          <div class="q-title">Lake Nona — solo or bundled with Sunbridge?</div>
+          <div class="q-desc">Mid-stage outlier. Worth pursuing on the Tavistock bundle play, or focus exclusively on Sunbridge as the cleaner early-stage Tavistock asset?</div>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-num">04</div>
+        <div class="q-content">
+          <div class="q-title">House by Shigeru Ban — slate project or separate Yakol track?</div>
+          <div class="q-desc">Pre-construction outlier on stage filter, but Tony's direct connection. Treat as a slate priority or run as its own relationship-driven workstream?</div>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-num">05</div>
+        <div class="q-content">
+          <div class="q-title">Of the early-stage 7 — what are the top 3 to pursue first?</div>
+          <div class="q-desc">Brendan's instinct is Wellen Park (warm intro), The Pearl (open RFQ), and Rowan (BZ-inspired self-ID) as the lead three. Agree, or different ordering?</div>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-num">06</div>
+        <div class="q-content">
+          <div class="q-title">FOC capacity — how many can we run in parallel?</div>
+          <div class="q-desc">Realistically, 3 in active conversation feels right for a 6-month window. 5 if we hire. What's the right pace, and what's the constraint we should plan around?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div>Future of Cities · Internal Discussion Doc · 2026</div>
+  <div>Brendan McKeon × Tony Cho</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal, .reveal-stag, .project-image').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
